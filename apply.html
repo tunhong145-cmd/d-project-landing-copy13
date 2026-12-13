@@ -1,83 +1,72 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="填寫姓名、年齡、手機號碼和警示戶/告誡戶狀態，送出資金需求。">
-  <meta name="theme-color" content="#f7f2eb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#2a211b" media="(prefers-color-scheme: dark)">
-  <title>填寫基本資料，送出資金需求</title>
-  <link rel="stylesheet" href="c-champagne-arc.css?v=20261212-copy13-c-champagne">
-  <script src="repo-pixels.js?v=20261010-1"></script>
-  <script src="app.js?v=20261111-warning-label" defer></script>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="description" content="填寫姓名、年齡、手機號碼和警示戶/告誡戶狀態，送出資金需求。">
+ <meta name="theme-color" content="#fff8eb">
+ <title>填寫基本資料，送出資金需求</title>
+ <link rel="stylesheet" href="c-xinyi.css?v=20261213-copy13-c-xinyi">
+ <script src="repo-pixels.js?v=20261010-1"></script>
+ <script src="c-xinyi-app.js?v=20261213-copy13-c-xinyi" defer></script>
+ <script src="c-xinyi-form.js?v=20261213-copy13-c-xinyi" defer></script>
 </head>
-<body data-page="apply">
-<main class="app champagne-arc copper-c-form">
-  <header class="intro-module">
-    <div class="copper-brand"><span class="copper-service">線上額度評估</span></div>
-    <div class="top">
-      <a class="form-back" id="edit-amount-link" href="index.html" aria-label="返回金額試算">‹</a>
-      <h1>快速額度試算<span>急用周轉首選</span></h1>
+<body data-style="01" data-page="apply">
+<main class="app">
+ <div id="application-layout">
+  <section id="application" class="screen" aria-labelledby="form-title">
+   <div class="entry-banner">
+    <div class="bar">
+     <a class="form-back" id="edit-amount-link" href="index.html" aria-label="返回金額試算"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+     創國國際科技有限公司
     </div>
-    <p>需求金額最高可選 <strong>NT$1,000,000</strong></p>
-  </header>
-  <div id="application-layout">
-    <section id="application" class="screen" aria-labelledby="form-title">
-      <div class="application-heading">
-        <h2 id="form-title">填寫申請資料</h2>
-        <p>請填寫本人真實資料，方便專員接續確認。</p>
+    <div class="application-heading"><h2 id="form-title">填寫申請資料</h2><p>請填寫本人真實資料，方便專員接續確認。</p></div>
+   </div>
+   <form id="lead-form" novalidate>
+    <div class="entry-meter">
+     <span class="entry-state" aria-live="polite">已填 0 / 5 項</span>
+     <div class="entry-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <details id="amount-editor" class="amount-editor" open>
+     <summary><div><span>需求金額</span><strong id="selected-amount">尚未選擇</strong></div><span class="edit-amount">修改 <b aria-hidden="true">⌄</b></span></summary>
+     <div class="bands">
+      <button type="button" class="amount-option" data-amount="10萬-20萬" aria-pressed="false">10萬-20萬</button>
+      <button type="button" class="amount-option" data-amount="20萬-30萬" aria-pressed="false">20萬-30萬</button>
+      <button type="button" class="amount-option" data-amount="30萬-50萬" aria-pressed="false">30萬-50萬</button>
+      <button type="button" class="amount-option" data-amount="50萬-100萬" aria-pressed="false">50萬-100萬</button>
+     </div>
+    </details>
+    <div class="identity-fields">
+     <label class="field" for="name">姓名<input id="name" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="請輸入姓名" required aria-describedby="name-error"><span class="field-error" id="name-error" data-error-for="name" aria-live="polite"></span></label>
+     <label class="field" for="age">年齡<input id="age" name="age" type="text" inputmode="numeric" maxlength="3" enterkeyhint="next" placeholder="例：35" required aria-describedby="age-hint age-error"><span class="field-error" id="age-error" data-error-for="age" aria-live="polite"></span></label>
+     <small id="age-hint">18–60歲可辦理；60歲以上無法辦理</small>
+     <label class="field" for="phone">手機號碼<input id="phone" name="phone" type="tel" autocomplete="tel" enterkeyhint="done" placeholder="請填寫手機號碼" required aria-describedby="phone-error"><span class="field-error" id="phone-error" data-error-for="phone" aria-live="polite"></span></label>
+    </div>
+    <fieldset class="warning-fieldset">
+      <legend>是否為警示戶/告誡戶</legend>
+      <div class="warning-options">
+        <label class="warning-option">
+          <input type="radio" name="warning_account" value="非警示戶" required>
+          <span><b>否</b><small>兩者皆不是</small></span>
+        </label>
+        <label class="warning-option">
+          <input type="radio" name="warning_account" value="警示戶" required>
+          <span><b>是</b><small>符合其中一項</small></span>
+        </label>
       </div>
-      <div class="application-workspace copy13-form">
-        <div class="amount-editor form-amount" aria-label="已選擇的需求金額">
-          <div><span>需求金額</span><strong id="selected-amount">尚未選擇</strong></div>
-          <a class="edit-amount" id="change-amount-link" href="index.html">修改 <b aria-hidden="true">›</b></a>
-        </div>
-        <form id="lead-form" novalidate>
-            <div class="field-grid compact-fields identity-fields">
-              <div class="field">
-                <label for="name">姓名</label>
-                <input id="name" name="name" type="text" autocomplete="name" placeholder="請輸入姓名" required>
-                <p class="field-error" data-error-for="name"></p>
-              </div>
+      <p class="warning-help" id="warning-help">本服務目前不受理警示戶或告誡戶申請。</p>
+      <p class="field-error" data-error-for="warning_account" role="alert"></p>
+    </fieldset>
 
-              <div class="field">
-                <label for="age">年齡</label>
-                <input id="age" name="age" type="text" inputmode="numeric" maxlength="3" placeholder="例：35" required>
-                <div class="age-rule" aria-label="申辦年齡說明">
-                  <span class="age-eligible">✓ 18–60歲可辦理</span>
-                  <span class="age-ineligible">60歲以上無法辦理</span>
-                </div>
-                <p class="field-error" data-error-for="age"></p>
-              </div>
-<div class="field"><label for="phone">手機號碼</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="請填寫手機號碼" required><p class="field-error" data-error-for="phone"></p></div>
-            </div>
+    <div class="privacy-note privacy">
+      送出即表示同意將資料用於需求評估及聯絡。請勿提供網銀密碼、簡訊驗證碼或先行匯款。
+    </div>
 
-            <fieldset class="warning-fieldset">
-              <legend>是否為警示戶/告誡戶</legend>
-              <div class="warning-options">
-                <label class="warning-option">
-                  <input type="radio" name="warning_account" value="非警示戶" required>
-                  <span><b>否</b><small>兩者皆不是</small></span>
-                </label>
-                <label class="warning-option">
-                  <input type="radio" name="warning_account" value="警示戶" required>
-                  <span><b>是</b><small>符合其中一項</small></span>
-                </label>
-              </div>
-              <p class="warning-help" id="warning-help">本服務目前不受理警示戶或告誡戶申請。</p>
-              <p class="field-error" data-error-for="warning_account"></p>
-            </fieldset>
-
-            <div class="privacy-note privacy">
-              送出即表示同意將資料用於需求評估及聯絡。請勿提供網銀密碼、簡訊驗證碼或先行匯款。
-            </div>
-
-            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-            <div class="form-submit"><button class="primary submit-button" id="submit-button" type="submit">立即送出需求</button></div>
-          </form>
-        </div>
-    </section>
-  </div>
+    <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+    <div class="form-submit"><button class="primary submit-button" id="submit-button" type="submit">立即送出需求</button></div>
+   </form>
+  </section>
+ </div>
   <section class="screen" id="success-panel" hidden tabindex="-1" aria-labelledby="success-title">
         <div class="card success copy13-success">
         <div class="success-mark check" aria-hidden="true">✓</div>
@@ -110,6 +99,7 @@
       </div>
       </section>
   <footer class="form-foot">
+    <strong>創國國際科技有限公司</strong>
     <p>本服務為需求登記與諮詢聯繫，不是銀行或放款機構。實際結果依個別條件確認。</p>
   </footer>
   <noscript>請開啟 JavaScript 後使用線上申請功能。</noscript>
