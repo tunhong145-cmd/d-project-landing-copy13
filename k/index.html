@@ -3,13 +3,12 @@
 <head>
  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <meta name="theme-color" content="#f3faf2"><title>翠階映泉｜資金需求線上評估</title>
- <link rel="stylesheet" href="jade.css?v=20261213-k1">
+ <link rel="stylesheet" href="jade.css?v=20261213-k2">
  <script src="../repo-pixels.js?v=20261010-1"></script>
  <script src="k-copper-transport.js?v=20261106-k-olive-original" defer></script>
  <script src="app.js?v=20261111-warning-label" defer></script>
  <script src="notice.js?v=20261106-k-olive-original" defer></script>
- <script src="jade.js?v=20261213-k1" defer></script>
- <script src="jade-steps.js?v=20261213-k1" defer></script>
+ <script src="jade.js?v=20261213-k2" defer></script>
 </head>
 <body data-style="jade">
 <main class="app">
@@ -82,14 +81,17 @@
   </dialog>
  </section>
  <section id="application" class="screen" hidden>
-  <div class="bar"><button id="back" type="button" aria-label="返回上一頁"><i data-icon="right"></i></button>創國國際科技有限公司</div>
-  <div class="application-heading"><h2>填寫申請資料</h2><p>請填寫本人真實資料，方便專員接續確認。</p></div>
+  <header class="entry-banner">
+   <div class="bar"><button id="back" type="button" aria-label="返回上一頁"><i data-icon="right"></i></button>創國國際科技有限公司</div>
+   <div class="application-heading"><h2>填寫申請資料</h2><p>請填寫本人真實資料，方便專員接續確認。</p></div>
+  </header>
   <form id="lead-form" name="lead-form" class="application-workspace" novalidate>
    <details id="amount-editor" class="amount-editor" open><summary><div><span>需求金額</span><strong id="summary">5萬-10萬</strong></div><span class="edit-amount">修改 <b aria-hidden="true">⌄</b></span></summary><div class="bands"><button type="button" data-band="5萬-10萬">5萬-10萬</button><button type="button" data-band="10萬-30萬">10萬-30萬</button><button type="button" data-band="30萬-50萬">30萬-50萬</button><button type="button" data-band="50萬以上">50萬以上</button></div></details>
    <div class="identity-fields">
     <label class="field" for="name">真實姓名<input id="name" name="name" autocomplete="name" enterkeyhint="next" placeholder="請填寫本人真實姓名" maxlength="30" aria-describedby="name-error"><span class="field-error" id="name-error" data-error-for="name" aria-live="polite"></span></label>
-    <label class="field" for="age">年齡<input id="age" name="age" type="tel" inputmode="numeric" enterkeyhint="next" maxlength="3" placeholder="例如 35" aria-describedby="age-hint age-error"><small id="age-hint">18-60 歲可辦理；60 歲以上目前無法辦理</small><span class="field-error" id="age-error" data-error-for="age" aria-live="polite"></span></label>
-    <label class="field" for="phone">手機號碼<input id="phone" name="phone" type="tel" autocomplete="tel" enterkeyhint="next" placeholder="請填寫手機號碼" aria-describedby="phone-error"><span class="field-error" id="phone-error" data-error-for="phone" aria-live="polite"></span></label>
+    <label class="field" for="age">年齡<input id="age" name="age" type="tel" inputmode="numeric" enterkeyhint="next" maxlength="3" placeholder="例如 35" aria-describedby="age-hint age-error"><span class="field-error" id="age-error" data-error-for="age" aria-live="polite"></span></label>
+    <small id="age-hint">18-60 歲可辦理；60 歲以上目前無法辦理</small>
+    <label class="field" for="phone">手機號碼<input id="phone" name="phone" type="tel" autocomplete="tel" enterkeyhint="done" placeholder="請填寫手機號碼" aria-describedby="phone-error"><span class="field-error" id="phone-error" data-error-for="phone" aria-live="polite"></span></label>
    </div>
    <fieldset class="warning-fieldset"><legend>是否為警示戶/告誡戶</legend><div class="warning-options"><label><input type="radio" name="warning_account" value="非警示戶"><span>否</span></label><label><input type="radio" name="warning_account" value="警示戶"><span>是</span></label></div><p id="warning-help">本服務目前不受理警示戶或告誡戶申請。</p><p class="field-error" data-error-for="warning_account" role="alert"></p><p id="form-status" role="status" aria-live="polite"></p></fieldset>
    <p class="privacy">本頁資料採加密傳輸，僅供專員聯繫與需求確認使用</p>

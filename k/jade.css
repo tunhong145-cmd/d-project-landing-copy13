@@ -149,7 +149,7 @@ a.line{display:block;text-decoration:none;padding:15px 6px;border-radius:12px;ba
 #application :is(h2,p,fieldset,legend,dd,dl){margin:0}
 #application .entry-banner{
  position:relative;isolation:isolate;overflow:hidden;
- padding:12px calc(var(--s-edge) + 5px) 32px;
+ padding:10px calc(var(--s-edge) + 5px) 30px;
  background:linear-gradient(108deg,var(--paper) 12%,transparent 79%),var(--hero) center 43%/cover no-repeat;
 }
 #application .entry-banner:before{
@@ -163,25 +163,20 @@ a.line{display:block;text-decoration:none;padding:15px 6px;border-radius:12px;ba
  box-shadow:0 3px 6px var(--s-shadow)
 }
 #application #back [data-icon]{display:block;width:20px;height:20px;transform:rotate(180deg)}
-#application .application-heading{padding-block:16px 0}
-#application .application-heading h2{font:800 clamp(1.6rem,7vw,1.95rem)/1.25 var(--face);letter-spacing:.04em}
+#application .application-heading{padding-block:9px 0}
+#application .application-heading h2{font:800 clamp(1.42rem,6.5cqw,1.85rem)/1.25 var(--face);letter-spacing:.04em}
 #application .application-heading p{font-size:.875rem;line-height:1.6;margin-top:6px;color:var(--ink);text-shadow:0 0 6px var(--paper)}
 #application #lead-form{
  position:relative;margin:-14px var(--s-edge) 0;padding:var(--s-pad);
  border:1px solid var(--s-border);border-radius:var(--s-corner);
  background:linear-gradient(170deg,#fff,var(--paper));box-shadow:inset 0 1px 1px #fff,0 7px 20px var(--s-shadow);
- display:flex;flex-direction:column;gap:16px;
+ display:flex;flex-direction:column;gap:14px;
 }
-#application .entry-meter{display:flex;align-items:center;gap:16px;font-weight:700;color:var(--accent);font-size:.875rem;outline:0}
-#application .entry-state{font-variant-numeric:tabular-nums;white-space:nowrap}
-#application .entry-track{display:flex;gap:5px;flex:1}
-#application .entry-track i{flex:1;height:5px;border-radius:4px;background:var(--line)}
-#application .entry-track .ticked{background:linear-gradient(85deg,var(--deep),var(--accent));box-shadow:0 1px 2px var(--s-shadow)}
 #application :is(summary,button,.warning-options label){cursor:pointer;touch-action:manipulation}
 #application :is(summary,button):focus-visible,#application input[type=radio]:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
 #application :disabled{filter:saturate(.28);cursor:default;opacity:.65}
 #application summary{
- display:flex;align-items:center;justify-content:space-between;min-height:42px;
+ display:flex;align-items:center;justify-content:space-between;min-height:36px;
  list-style:none;gap:6px;
 }
 #application summary::-webkit-details-marker{display:none}
@@ -208,10 +203,10 @@ a.line{display:block;text-decoration:none;padding:15px 6px;border-radius:12px;ba
  background:linear-gradient(125deg,#fff2,transparent 20% 69%,#fff3),linear-gradient(170deg,var(--accent),var(--deep));
  border-color:var(--deep);box-shadow:inset 0 0 0 1px #fff6,inset 0 2px 4px #fff5,0 2px 0 var(--deep),0 5px 9px var(--s-shadow);
 }
-#application .identity-fields{display:grid;gap:13px 10px;min-width:0}
+#application .identity-fields{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(82px,1fr);align-items:start;gap:10px;min-width:0}
 #application .field,#application legend{display:block;font-size:1rem;font-weight:700;line-height:1.4;min-width:0;padding:0}
 #application .field input{
- display:block;width:100%;min-width:0;min-height:47px;margin:6px 0 0;
+ display:block;width:100%;min-width:0;min-height:46px;margin:5px 0 0;
  background:white;color:var(--ink);font:500 1rem/1.4 var(--ui);
  border:1px solid var(--s-border);border-radius:var(--s-control);padding:10px 12px;
  box-shadow:inset 0 2px 3px var(--s-shadow);scroll-margin-top:60px;
@@ -231,35 +226,26 @@ a.line{display:block;text-decoration:none;padding:15px 6px;border-radius:12px;ba
 #application .privacy{margin:0;text-align:center;text-wrap:balance}
 #application :is(.field-error,#form-status,#warning-help.rejected){color:var(--s-danger);font-weight:600}
 #application :is(.field-error,#form-status):empty{display:none}
-#application .form-submit{display:grid;gap:10px;align-items:center}
-#application .form-submit.has-prev{grid-template-columns:auto 1fr}
-#application .form-submit .entry-prev{
- padding:0 12px;min-height:50px;border-radius:var(--s-control);font-weight:700;font-size:.9375rem;color:var(--accent);
- background:var(--paper);border:1px solid var(--s-border);
-}
-#application .form-submit.has-prev #next{font-size:1rem;letter-spacing:0;padding-inline:2px}
+#application .field[for=phone],#application #age-hint{grid-column:1/-1}
+#application #age-hint{margin:-5px 0 0;text-align:right}
+#application .form-submit{margin-bottom:3px}
+#application .field input[aria-invalid="true"]{border-color:var(--s-danger)}
+#application .amount-editor{padding-bottom:15px;border-bottom:1px solid var(--s-border)}
+#application .amount-editor:not([open]){padding-bottom:6px}
+#application .bands{margin-top:6px}
+#application #warning-help{margin-top:9px}
+#application .warning-options{margin-top:7px}
 @media(max-width:375px){
- #application .form-submit.has-prev{gap:7px}
- #application .form-submit .entry-prev{padding:0 9px;font-size:.875rem}
- #application .bands button{font-size:.94rem}
- #application .form-submit.has-prev :is(#next,.entry-advance){font-size:.94rem;letter-spacing:0;padding-inline:2px}
+ #application .bands button,#application .field input::placeholder{font-size:.875rem}
  #application .application-heading p{font-size:.8125rem}
+ #application .field input{padding-inline:8px}
+ #application #lead-form{gap:12px}
+}
+@media(max-width:340px){
+ #application .identity-fields{grid-template-columns:minmax(0,1fr) 78px;column-gap:8px}
+ #application .field input::placeholder{font-size:.82rem}
+ #application #summary{font-size:1rem}
 }
 @media(prefers-reduced-motion:no-preference){
- #application .entry-track .ticked{animation:entry-meter .3s ease}
- #application .bands,#application .field,#application .warning-fieldset{animation:entry-fade .25s ease-out}
- @keyframes entry-fade {from{opacity:.3;transform:translateY(4px)}}
- @keyframes entry-meter {from{transform:scaleX(.7);opacity:.4}}
+ #application #lead-form{animation:settle .25s ease-out}
 }
-
-/* Emerald: one question per page with a tall panoramic header. */
-[data-style="jade"] #application{--s-corner:24px;--s-control:15px}
-[data-style="jade"] #application .entry-banner{padding-block:16px 66px}
-[data-style="jade"] #application .application-heading{padding-top:32px}
-[data-style="jade"] #application #lead-form{margin-top:-28px;gap:22px;padding-top:22px}
-[data-style="jade"] #application .entry-track i{height:7px}
-[data-style="jade"] #application :is(.field,legend,summary div){font:700 1.28rem/1.4 var(--face)}
-[data-style="jade"] #application .field input{font-size:1.25rem;padding:16px;margin-top:18px}
-[data-style="jade"] #application :is(.bands,.warning-options){gap:12px;margin-top:16px}
-[data-style="jade"] #application :is(.bands button,.warning-options span){min-height:64px}
-[data-style="jade"] #application .privacy{margin-top:10px}

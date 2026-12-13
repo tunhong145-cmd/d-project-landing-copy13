@@ -99,6 +99,24 @@ document.addEventListener('reprice',()=>{
  light?.cancel();
  light=$('.lustre').animate([{translate:'-110% 0'},{translate:'120% 0'}],{duration:830,easing:'ease-out'});
 });
+// All five fields are rendered together. K's app.js owns validation and submission.
+const form=$('#lead-form'), submit=$('#next');
+const selectedWarning=()=>form.querySelector('[name="warning_account"]:checked');
+$('.warning-fieldset').addEventListener('change',()=>{
+ if(selectedWarning()) $('[data-error-for="warning_account"]').textContent='';
+});
+form.addEventListener('submit',()=>{
+ if(!selectedWarning() && !form.querySelector('input.invalid')) {
+  form.querySelector('[name="warning_account"]').focus();
+ }
+});
+new MutationObserver(()=>{
+ const pending=submit.disabled && selectedWarning()?.value!=='警示戶';
+ form.inert=pending;
+ form.setAttribute('aria-busy',String(pending));
+ $('#back').disabled=pending;
+}).observe(submit,{attributes:true,attributeFilter:['disabled']});
+
 if (location.protocol==='file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
  $('#line-add-button').addEventListener('click', e=>{e.preventDefault();e.stopImmediatePropagation();$('#copy-line-name-status').textContent='本機預覽，不會開啟 LINE。'},true);
  $('#success .check').insertAdjacentHTML('afterend','<p style="font-size:.9rem;margin:.5em 0;color:var(--accent)">本機模擬・未送出資料</p>');
